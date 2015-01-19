@@ -5,16 +5,25 @@ https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event
 
 Prerequisite : https://github.com/agco-adm/agco-nodejs-recipes/wiki/Basic-API-with-Harvest-and-Mongodb
 
+TODO : describe how to initiate the oplog
+
 ## How to do it...
 
-* Modify api.js. Add the onChange function map 
+* Edxit api.js
 ```javascript
 // ...
 .resource('post', {
         title: String
     })
+    // the onChange function map can be supplied with keys : delete, insert and update
+    // when a change event occurs the event reader will dispatch this to the correct callback function
+    // the id of the doc affected is passed in as an argument
     .onChange({
         delete: function (id) {
+            // simple example which cascades a delete to the 1-to-many relationship
+            // however any promise or plain value can be returned form these callbacks
+            // e.g. make a call to another http endpoint
+            // the event reader in the back will retry until the promise returns successfully
             logger.info('delete ' + id);
             return harvestApp.adapter.findMany('comment', {"post": id})
                 .then(function (commentsToDelete) {
@@ -42,9 +51,12 @@ Prerequisite : https://github.com/agco-adm/agco-nodejs-recipes/wiki/Basic-API-wi
 var harvestApp = require('./app/api.js'),
     woodman = require('woodman');
 
+// since this initiates the code with a worker process we need to configure woodman
 woodman.load('console %domain - %message');
 var logger = woodman.getLogger('events-reader');
 
+// initiate the oplog eventsReader with the Mongodb oplog url and start tailing
+// (hosted approach : https://blog.compose.io/the-mongodb-oplog-and-node-js/)
 harvestApp.eventsReader(process.env.OPLOG_MONGODB_URL)
     .then(function (EventsReader) {
         logger.info('start tailing the oplog');
@@ -53,10 +65,25 @@ harvestApp.eventsReader(process.env.OPLOG_MONGODB_URL)
     .catch(function(e) {
         logger.error(e);
     });
-```  
 
-  
-Run with 
+```  
+* Edit Procfile. Add events.js as a worker process
+```
+web: node index.js
+events: node events.js
+```
+
+## Run / Deploy
+### Run on a local pc
+* Edit .env
+```
+PORT=8000
+MONGODB_URL=mongodb://192.168.59.103:27017
+## the oplog is stored in the local database. this needs a seperate connection string
+OPLOG_MONGODB_URL=mongodb://192.168.59.103:27017/local
+```
+* Run with Foreman
 ```
 foreman start
 ```
+  

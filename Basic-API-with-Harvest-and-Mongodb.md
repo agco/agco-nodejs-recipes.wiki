@@ -54,7 +54,7 @@ function onListen() {
 }
 ```  
 * api.js
-```
+``` javascript
 var harvest = require('harvest');
 
 var options = {

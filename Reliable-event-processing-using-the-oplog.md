@@ -7,7 +7,7 @@ Prerequisite : https://github.com/agco-adm/agco-nodejs-recipes/wiki/Basic-API-wi
 
 ## How to do it...
 
-* api.js
+* Modify api.js, add the onChange function map 
 ```
 // ...
 .resource('post', {
@@ -35,6 +35,7 @@ Prerequisite : https://github.com/agco-adm/agco-nodejs-recipes/wiki/Basic-API-wi
 ```
 
 * Add events.js  
+  
   This initiates the oplog event reader loop, which will dispatch the change events to the correct onChange handlers  
 
 ```javascript

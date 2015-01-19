@@ -7,9 +7,9 @@ https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-basic-api-harvest-mo
 
 Install Docker 
 
-Linux : http://docs.docker.com/installation/ubuntulinux/
-Mac : https://docs.docker.com/installation/mac/
-Windows : https://docs.docker.com/installation/windows/
+Linux : http://docs.docker.com/installation/ubuntulinux/  
+Mac : https://docs.docker.com/installation/mac/  
+Windows : https://docs.docker.com/installation/windows/   
  
 Run Mongodb Docker image
 ```
@@ -20,7 +20,7 @@ docker run -d -p 27017:27017 --name mongodb dockerfile/mongodb
 
 1. Install Nodejs and NPM
 
-https://github.com/joyent/node/wiki/installation
+https://github.com/joyent/node/wiki/installation  
 Multiple installation methods described : Download Pre-built binaries, package manager install or build from source
 
 2. Create a directory nodejs-api and cd into it
@@ -41,6 +41,6 @@ Multiple installation methods described : Download Pre-built binaries, package m
   }
 }
 ```
-
-4. Install dependencies 
+  
+4. Install dependencies    
 npm install

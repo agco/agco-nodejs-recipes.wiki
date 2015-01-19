@@ -60,7 +60,7 @@ function onListen() {
 }
 ```  
 
-* api.js
+* Add api.js
 ``` javascript
 var harvest = require('harvest');
 
@@ -84,8 +84,20 @@ var harvestApp = harvest(options)
 
 module.exports = harvestApp;
 ```
-  
-Run with 
+
+* Add Procfile  
+```
+web: node index.js
+```
+## Run / Deploy  
+### Run on local pc
+
+* Add .env
+```
+PORT=8000
+MONGODB_URL=mongodb://192.168.59.103:27017
+```
+* Run with Foreman
 ```
 foreman start
 ```

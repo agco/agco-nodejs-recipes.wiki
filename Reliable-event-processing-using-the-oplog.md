@@ -7,8 +7,8 @@ Prerequisite : https://github.com/agco-adm/agco-nodejs-recipes/wiki/Basic-API-wi
 
 ## How to do it...
 
-* Modify api.js, add the onChange function map 
-```
+* Modify api.js. Add the onChange function map 
+```javascript
 // ...
 .resource('post', {
         title: String

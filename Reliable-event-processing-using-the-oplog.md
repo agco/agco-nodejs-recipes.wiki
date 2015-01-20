@@ -1,3 +1,17 @@
+
+## Value
+
+Neither HTTP nor Mongodb have the concept of a transaction, operations across various Mongodb documents or API domains are at risk of ending up with an inconsistent state. 
+
+A common pattern to deal with the distributed nature of the web is to embrace eventual consistency, combining at-least-once delivery with idempotent processing.
+
+The main principle is to update a single resource, which spawns a change event.  
+That event is captured and processed asynchronously with the appropriate event handler. In case there is a failure the same event is reprocessed over and over again until it completes successfully.
+
+Oplog and tailable cursors enable this mechanism, however there is a great deal of plumbing code involved.
+
+This is the reason we integrated oplog based event handling into the Harvest API. A simple function map inserted into an onChange clause declares the event handlers. All of the interaction with the oplog and checkpointing the completed events is taken care of behind the scenes.
+
 ## Code
 https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event-processing
 
@@ -9,7 +23,7 @@ TODO : describe how to initiate the oplog
 
 ## How to do it...
 
-* Edxit api.js
+* Edit api.js
 ```javascript
 // ...
 .resource('post', {

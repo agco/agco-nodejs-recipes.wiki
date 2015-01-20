@@ -8,21 +8,36 @@ Many of those setups are correlated: some are complementary (you can set things 
 
 ### Getting Ready
 
+In order to use and setup Vagrant-based environments, you need Vagrant and a few of its dependencies. You can find installation instructions in the links below. **Please notice that most package management solutions, such as apt-get, may refer to older versions of Vagrant. Getting the latest version is recommended.**
+
+* [Vagrant](https://docs.vagrantup.com/v2/installation/)
+* [VirtualBox](https://www.virtualbox.org/manual/ch02.html)
+
+Recommended:
+* [Vagrant cachier](https://github.com/fgrehm/vagrant-cachier)
+
+` $ vagrant plugin install vagrant-cachier`
+
 ### How to do it: creating the Vagrant setup
 
-See the hands-free title above? In this case, I lied. Setting up the Vagrant file may require specific changes per project, so the walkthrough below is not comprehensive.
+See the hands-free title above? In this case, I lied. Setting up the Vagrant file may require specific changes per project, so the walkthrough below is not comprehensive -- you will probably need to get your hands (a bit) dirty.
 
 ### How to do it: using vagrant
 
+Once the Vagrantfile has been setup and commited to the repo, other team mates (meh, freeriders) can easily 
+
 1. Pull sources from git:
+
 `  $ git clone git@github.com:kristofsajdak/vagrant-fig-nodejs-mongodb-elasticsearch.git`
 
 2. CD into the repo and the folder containing the vagrant box definition (Vagrantfile, usually at the repo root);
 
 3. Start the box. If the box still does not exist or is outdated, Vagrant will provision it for you:
+
 `  $ vagrant up`
 
 4. If you want to prompt into the box, run the following command, from within the dir where the Vagrantfile is:
+
 `  $ vagrant ssh`
 
 ## Fig-based setup
@@ -49,4 +64,3 @@ See the hands-free title above? In this case, I lied. Setting up the Vagrant fil
 ### Getting Ready
 
 ### How to do it
-

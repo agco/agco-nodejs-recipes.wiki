@@ -110,7 +110,8 @@ foreman start
 ### Deploy to Heroku
 
 * Enable oplog access  
-http://docs.mongolab.com/oplog/
+  
+http://docs.mongolab.com/oplog/  
 https://docs.compose.io/common-questions/getting-oplog-access.html
 
 ## The code

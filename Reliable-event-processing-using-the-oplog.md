@@ -1,14 +1,17 @@
 
 ## Value
 
-Neither HTTP nor Mongodb have the concept of a transaction, operations across various Mongodb documents or API domains are at risk of ending up with an inconsistent state. 
+Neither HTTP nor Mongodb support transactional semantics, operations across various Mongodb documents or HTTP REST APIs are at risk of ending up with an inconsistent state. 
 
-A common pattern to deal with the distributed nature of the web is to embrace eventual consistency, combining at-least-once delivery with idempotent processing.
+A common pattern to deal with the distributed nature of things and the lack of transactions is to embrace eventual consistency, combining at-least-once delivery with idempotent processing.
 
-The main principle is to update a single resource, which spawns a change event.  
-That event is captured and processed asynchronously with the appropriate event handler. In case there is a failure the same event is reprocessed over and over again until it completes successfully.
+The main principle here is to update a single resource, which in turn spawns a change event.  
 
-Oplog and tailable cursors enable this mechanism, however there is a great deal of plumbing code involved.
+That event is captured and processed asynchronously with the appropriate event handler. In case there is a failure the same event is reprocessed over and over again until it completes successfully. 
+
+This pattern eliminates the risk of data loss ( at-least-once delivery ), the receiving end should be implemented in such as way that it skips duplicates ( idempotent processing ).
+
+Oplog and tailable cursors enable this pattern, however there is a great deal of plumbing code involved.
 
 This is the reason we integrated oplog based event handling into the Harvest API. A simple function map inserted into an onChange clause declares the event handlers. All of the interaction with the oplog and checkpointing the completed events is taken care of behind the scenes.
 

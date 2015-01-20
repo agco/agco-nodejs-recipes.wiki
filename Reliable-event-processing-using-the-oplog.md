@@ -15,14 +15,8 @@ Oplog and tailable cursors enable this pattern, however there is a great deal of
 
 This is the reason we integrated oplog based event handling into the Harvest API. A simple function map inserted into an onChange clause declares the event handlers. All of the interaction with the oplog and checkpointing the completed events is taken care of behind the scenes.
 
-## Show me the code
-https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event-processing
-
-## Getting Ready
-
-Prerequisite : https://github.com/agco-adm/agco-nodejs-recipes/wiki/Basic-API-with-Harvest-and-Mongodb
-
-TODO : describe how to initiate the oplog
+## Prerequisites
+https://github.com/agco-adm/agco-nodejs-recipes/wiki/Basic-API-with-Harvest-and-Mongodb
 
 ## How to do it...
 
@@ -92,6 +86,16 @@ events: node events.js
 
 ## Run / Deploy it...
 ### Run on a local pc
+
+* Connnect to the shell
+```
+mongo $(boot2docker ip)
+```
+* Enable the oplog
+```
+var config = {_id: "test", members: [{_id: 0, host: "127.0.0.1:27017"}]}
+rs.initiate(config)
+``` 
 * Edit .env
 ```
 PORT=8000
@@ -103,4 +107,6 @@ OPLOG_MONGODB_URL=mongodb://192.168.59.103:27017/local
 ```
 foreman start
 ```
-  
+
+## The code
+https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event-processing

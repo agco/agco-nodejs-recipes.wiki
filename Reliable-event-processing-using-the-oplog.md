@@ -1,5 +1,5 @@
 
-## Value
+## What's the value ?
 
 Neither HTTP nor Mongodb support transactional semantics, operations across various Mongodb documents or HTTP REST APIs are at risk of ending up with an inconsistent state. 
 
@@ -15,7 +15,7 @@ Oplog and tailable cursors enable this pattern, however there is a great deal of
 
 This is the reason we integrated oplog based event handling into the Harvest API. A simple function map inserted into an onChange clause declares the event handlers. All of the interaction with the oplog and checkpointing the completed events is taken care of behind the scenes.
 
-## Code
+## Where is the code ?
 https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event-processing
 
 ## Getting Ready
@@ -90,7 +90,7 @@ web: node index.js
 events: node events.js
 ```
 
-## Run / Deploy
+## Run / Deploy it...
 ### Run on a local pc
 * Edit .env
 ```

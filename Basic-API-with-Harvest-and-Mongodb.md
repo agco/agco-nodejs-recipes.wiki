@@ -1,22 +1,4 @@
-
-## Code
-https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-basic-api-harvest-mongodb
-
 ## Getting Ready
-
-### Mongodb runtime
-
-* Install Docker   
-Linux : http://docs.docker.com/installation/ubuntulinux/  
-Mac : https://docs.docker.com/installation/mac/  
-Windows : https://docs.docker.com/installation/windows/   
- 
-* Run Mongodb Docker image
-```
-docker run -d -p 27017:27017 --name mongodb dockerfile/mongodb
-```
-
-### Nodejs runtime
 
 * Install Nodejs and NPM : https://github.com/joyent/node/wiki/installation  
 
@@ -92,6 +74,16 @@ web: node index.js
 ## Run / Deploy  
 ### Run on local pc
 
+* Install Docker   
+Linux : http://docs.docker.com/installation/ubuntulinux/  
+Mac : https://docs.docker.com/installation/mac/  
+Windows : https://docs.docker.com/installation/windows/   
+ 
+* Run Mongodb Docker image
+```
+docker run -d -p 27017:27017 --name mongodb dockerfile/mongodb
+```
+
 * Add .env
 ```
 PORT=8000
@@ -101,3 +93,6 @@ MONGODB_URL=mongodb://192.168.59.103:27017
 ```
 foreman start
 ```
+
+## Code
+https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-basic-api-harvest-mongodb

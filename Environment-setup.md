@@ -8,13 +8,15 @@ Many of those setups are correlated: some are complementary (you can set things 
 
 ### Getting Ready
 
+One of the major advantages of Vagrant usage is the breadth of environments it can work on. Using Windows in your computer (there, there, no need to be so sad, you've got our sympathy...)? You can use Vagrant for it. Using Mac? Also works? Use Linux, but you would rather keeping your environment pristine? Hop onboard, chap.
+
 In order to use and setup Vagrant-based environments, you need Vagrant and a few of its dependencies. You can find installation instructions in the links below. **Please notice that most package management solutions, such as apt-get, may refer to older versions of Vagrant. Getting the latest version is recommended.**
 
 * [Vagrant](https://docs.vagrantup.com/v2/installation/)
-* [VirtualBox](https://www.virtualbox.org/manual/ch02.html)
+* [VirtualBox](https://www.virtualbox.org/manual/ch02.html). Vagrant can also run on VMWare, but the plugin for that is not free. Besides, most base boxes either allow both players (VirtualBox and VMWare) or just VirtualBox;
 
 Recommended:
-* [Vagrant cachier](https://github.com/fgrehm/vagrant-cachier)
+* [Vagrant cachier](https://github.com/fgrehm/vagrant-cachier). If you are doing a lot of vagrant provisioning, this will save on bandwidth and wait time...
 
 ` $ vagrant plugin install vagrant-cachier`
 
@@ -24,7 +26,7 @@ See the hands-free title above? In this case, I lied. Setting up the Vagrant fil
 
 ### How to do it: using vagrant
 
-Once the Vagrantfile has been setup and commited to the repo, other team mates (meh, freeriders) can easily 
+Once the Vagrantfile has been setup and commited to the repo, other team mates (meh, freeriders) can easily create vagrant boxes now:
 
 1. Pull sources from git:
 

@@ -107,6 +107,11 @@ OPLOG_MONGODB_URL=mongodb://192.168.59.103:27017/local
 ```
 foreman start
 ```
+### Deploy to Heroku
+
+* Enable oplog access
+http://docs.mongolab.com/oplog/
+https://docs.compose.io/common-questions/getting-oplog-access.html
 
 ## The code
 https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event-processing

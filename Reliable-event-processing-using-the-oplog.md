@@ -15,7 +15,7 @@ Oplog and tailable cursors enable this pattern, however there is a great deal of
 
 This is the reason we integrated oplog based event handling into the Harvest API. A simple function map inserted into an onChange clause declares the event handlers. All of the interaction with the oplog and checkpointing the completed events is taken care of behind the scenes.
 
-## Where is the code ?
+## Show me the code
 https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event-processing
 
 ## Getting Ready

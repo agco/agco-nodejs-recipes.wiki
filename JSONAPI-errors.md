@@ -16,9 +16,16 @@ Additional jsonapi error properties can be passed in as well (title, href...) to
 
 Harvest takes care of transforming the error object into a payload which conforms to the jsonapi spec errors section.
 
-This recipe will elaborate the current model a bit and add an extra attribute to the post resource : closed  
+This recipe will elaborate the current model a bit and add an extra attribute to the 'post' resource : closed  
+
+```javascript
+    .resource('post', {
+        title: String,
+        closed: Boolean
+    })
+```
   
-When this property is set to true, changes to related comments are prohibited and should return the following payload back to the caller : 
+When the property is set to true on the 'post' resource, changes to related 'comments' are prohibited and should return the following payload back to the caller : 
 
 ```javascript
 {

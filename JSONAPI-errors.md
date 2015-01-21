@@ -6,12 +6,10 @@ This standardises the response format with conventions defining elements such as
 Harvest supports this by introducing a convenient custom Error object, which can be thrown from within a before/after/transform code block.
 
 ```
-.before(function (req, res) {
  throw new harvest.JSONAPI_Error({
      status: 400,
      detail: 'some client error'
  });
-});
 ``` 
 
 Additional jsonapi error properties can be passed in as well (title, href...) to provide additional information.

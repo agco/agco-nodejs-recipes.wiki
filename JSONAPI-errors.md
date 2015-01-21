@@ -1,5 +1,3 @@
-// TODO ...
-
 ## What's the value ?
 
 Errors are described in the [jsonapi spec](http://jsonapi.org/format/#errors)
@@ -18,7 +16,7 @@ Harvest supports this by introducing a convenient custom Error object, which can
 
 Additional jsonapi error properties can be passed in as well (title, href...) to provide additional information.
 
-This recipe will elaborate the current model a bit and add an extra attribute to the post resource : closed
+This recipe will elaborate the current model a bit and add an extra attribute to the post resource : closed  
 When this property is set to true, changes to related comments are prohibited and should return the following payload back to the caller : 
 
 ```javascript

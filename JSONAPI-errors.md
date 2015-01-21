@@ -38,7 +38,7 @@ https://github.com/agco-adm/agco-nodejs-recipes/wiki/Basic-API-with-Harvest-and-
 
 ## How to do it...
 
-* Edit api.js
+Edit api.js and...
 
 * Add the 'closed' property to the post resource   
 

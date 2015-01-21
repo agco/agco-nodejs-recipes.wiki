@@ -24,6 +24,38 @@ Recommended:
 
 See the hands-free title above? In this case, I lied. Setting up the Vagrant file may require specific changes per project, so the walkthrough below is not comprehensive -- you will probably need to get your hands (a bit) dirty.
 
+Vagrant setup requires the creation of a Vagrantfile. You can either get it started by running `vagrant init` in the directory where you want the file to be located, or by copying the content below and editing it:
+
+      # -*- mode: ruby -*-
+      # vi: set ft=ruby :
+
+      VAGRANTFILE_API_VERSION = "2"
+
+      Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+        # Using a docker-friendly base box
+        config.vm.box = "phusion/ubuntu-14.04-amd64"
+
+        # Setting up cachier support
+        if Vagrant.has_plugin?("vagrant-cachier")
+            config.cache.scope = :box
+        end
+
+        # Synchronizing the current (repo) folder with a "/src" in the hosted box
+        config.vm.synced_folder "./", "/src"
+
+        # This causes Vagrant to install docker
+        config.vm.provision "docker" do |d|
+        end
+
+        # Installing fig
+        config.vm.provision "shell", inline: <<-SHELL
+          apt-get update
+          apt-get install -y curl
+          curl -L https://github.com/docker/fig/releases/download/1.0.1/fig-`uname -s`-`uname -m` > /usr/local/bin/fig
+          chmod +x /usr/local/bin/fig
+        SHELL
+      end
+
 ### How to do it: using vagrant
 
 Once the Vagrantfile has been setup and commited to the repo, other team mates (meh, freeriders) can easily create vagrant boxes now:

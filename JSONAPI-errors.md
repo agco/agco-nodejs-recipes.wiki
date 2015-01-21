@@ -12,7 +12,8 @@ Harvest supports this by introducing a convenient custom Error object, which can
  });
 ``` 
 
-Additional jsonapi error properties can be passed in as well (title, href...) to provide additional information.
+Additional jsonapi error properties can be passed in as well (title, href...) to provide additional information.  
+
 Harvest takes care of rendering this back to the caller according to the jsonapi spec.
 
 This recipe will elaborate the current model a bit and add an extra attribute to the post resource : closed  

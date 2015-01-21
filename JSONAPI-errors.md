@@ -1,7 +1,5 @@
 // TODO ...
 
-This outputs produces 
-
 ```javascript
 {
   "errors": [

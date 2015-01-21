@@ -2,6 +2,7 @@
 
 This outputs produces 
 
+```javascript
 {
   "errors": [
     {
@@ -12,3 +13,4 @@ This outputs produces
     }
   ]
 }
+```

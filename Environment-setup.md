@@ -119,7 +119,7 @@ Really? We go through all this stuff and you want to run a manual setup? Nope, n
 
 ### How to do it
 
-Don't.
+Don't. But if you have to, consider using nvm and rvm to keep your environment sane. And if the reason for using a local setup is a GUI (such as IntelliJ), consider either using a GUI OS (such as Ubuntu desktop) as your vagrant base box.
 
 ## Remote setup: Heroku
 

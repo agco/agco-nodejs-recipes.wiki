@@ -115,7 +115,11 @@ Special command, outputs all fig-related environment variables, available to the
 
 ### Getting Ready
 
+Really? We go through all this stuff and you want to run a manual setup? Nope, not this time, no recipe for you.
+
 ### How to do it
+
+Don't.
 
 ## Remote setup: Heroku
 

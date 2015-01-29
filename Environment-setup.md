@@ -78,7 +78,38 @@ Once the Vagrantfile has been setup and commited to the repo, other team mates (
 
 ### Getting Ready
 
-### How to do it
+If you are using Vagrant and you already got a nice Vagrantfile like the one above, you are done. Go grab a cold one or, even better, give one to whoever set it up for you.
+
+Now, if you are running a Linux machine (or like to develop from within a hand-made Linux VM, who knows) and would rather avoid the overhead of running vagrant (after all containerization will provide all the isolation you need to keep your environment clean), these steps are for you.
+
+To run this stack, you will need:
+* [Docker:](https://docs.docker.com/installation/) you can either run the steps there or jump straight to the installation scripts (they are at the bottom, usually seen after you made everything manually). Here's the script for ubuntu:
+
+`$ curl -sSL https://get.docker.com/ubuntu/ | sudo sh`
+
+* [Fig (soon to become docker compose):](http://www.fig.sh/install.html) the link provides the installation instructions, that in our scenario boil down to running the following script:
+
+`curl -L https://github.com/docker/fig/releases/download/1.0.1/fig-`uname -s`-`uname -m` > /usr/local/bin/fig; chmod +x /usr/local/bin/fig`
+
+### How to do it: setting up fig
+
+### How to do it: using fig
+
+Once a proper fig.yml file is available at the repo, all you have to do is run `fig up` and have fig doing all the heavy lifting for you. This command will cause fig to spawn all containers listed in the yml file (downloading their images if not available locally -- this can take a while), link them as per the instructions and have them running.
+
+You can also issue additional commands against your containers using fig, as in:
+
+`$ fig run web npm test`
+
+Assuming you have a node environment in the "web" container, this will run the command ´npm test´ for it. Additional containers will also be executed (but there's a switch to prevent them from doing so, if you so desire). Continuous integration builds usually run variations of this command.
+
+`$ fig run db mongo`
+
+Lets you run the iteractive mongo client, within the 'db' container.
+
+`$ fig run web env`
+
+Special command, outputs all fig-related environment variables, available to the 'web' container.
 
 ## Manual, local set up
 

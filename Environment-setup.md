@@ -121,9 +121,27 @@ Really? We go through all this stuff and you want to run a manual setup? Nope, n
 
 Don't. But if you have to, consider using nvm and rvm to keep your environment sane. And if the reason for using a local setup is a GUI (such as IntelliJ), consider either using a GUI OS (such as Ubuntu desktop) as your vagrant base box.
 
+## Build pack setup
+
+While the steps above will give you automated, self discovering builds (sounds cool, right? It's even cooler in action), they won't give you build speed. Standard buildpacks recreate the solution from scratch, including the buildstack) which can make you wait a fair amount of time for npm installs and such. 
+
+### Getting ready
+
+Access to the previous tools is all you need. This section assumes you followed at least the 'fig' recipe. 
+
+### How to do it
+
+For this to work, you need:
+* a cache-enabled buildpack
+* a base Docker image 
+
 ## Remote setup: Heroku
 
+This section walks you through the process of making your app Heroku friendly without loosing all the Docker goodies described above. The best documentation for Heroku is on Heroku itself, so you should consider this section an addendum. 
+
 ### Getting Ready
+
+
 
 ### How to do it
 

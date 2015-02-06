@@ -1,17 +1,18 @@
 
 ## What's the value ?
 
-Operations across various Mongodb documents or HTTP REST APIs are at risk of ending up with an inconsistent state because neither HTTP nor Mongodb support transactional semantics. 
+Operations across various Mongodb documents or HTTP REST APIs are at risk of ending up in an inconsistent state because neither HTTP nor Mongodb support transactional semantics. 
 
-By combining at-least-once delivery with idempotent processing, we can sidestep issues stemming from the lack of transactions and deliver eventual consistency.
+By combining at-least-once delivery with idempotent processing, we can avoid issues stemming from the lack of transactions and deliver eventual consistency.
 
+## How it works:
 When a single resource is updated, a change event is spawned.  
 
 That event is captured and processed asynchronously with the appropriate event handler. If there is a failure the same event is reprocessed over and over again until it completes successfully. 
 
 This pattern eliminates the risk of data loss ( at-least-once delivery ), and the receiving end should be implemented in such as way that it skips duplicates ( idempotent processing ).
 
-The Mongodb Oplog and tailable cursors enable this pattern, however there is a great deal of plumbing code involved.
+The mongodb oplog and tailable cursors enable this pattern, however there is a great deal of plumbing code involved.
 
 So we integrated oplog based event handling into the Harvest API. A simple function map inserted into an onChange clause declares the event handlers. All of the interaction with the oplog and checkpointing the completed events is taken care of behind the scenes.
 

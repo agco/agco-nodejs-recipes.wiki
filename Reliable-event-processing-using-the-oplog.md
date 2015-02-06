@@ -3,7 +3,7 @@
 
 Operations across various Mongodb documents or HTTP REST APIs are at risk of ending up in an inconsistent state because neither HTTP nor Mongodb supports transactional semantics. In other words, if a server crashes while performing an operation that affects multiple Mongodb documents, those documents may be permanently left in an inconsistent state.
 
-We can avoid this situation by combining at-least-once delivery with idempotent processing, delivering a system with eventual consistency.
+We can avoid this situation by combining at-least-once delivery with idempotent processing, to deliver a system with eventual consistency.
 
 ## How it works:
 When a single resource is updated, a change event is spawned.  

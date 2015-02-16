@@ -116,3 +116,8 @@ https://docs.compose.io/common-questions/getting-oplog-access.html
 
 ## The code
 https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event-processing
+
+
+## Troubleshooting
+### Known issues: 
+- Multiple checkpoints can create a cycling issue that blocks access to the oplog. For now, you can solve this issue by deleting the older checkpoint.

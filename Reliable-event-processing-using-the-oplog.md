@@ -136,6 +136,11 @@ https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event
 ***
 
 ## Troubleshooting
+
+* Enable the debug log by creating an environment variable like:
+```
+DEBUG=events-reader
+```
 - **SYMPTOM**: insert, delete and update clauses never get called. Event-reader tests for https://github.com/agco/harvest do not run successfully.
 **POSSIBLE CAUSE**: You haven't enabled the oplog on your mongodb instance.
 

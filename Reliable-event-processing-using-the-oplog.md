@@ -78,11 +78,13 @@ harvestApp.eventsReader(process.env.OPLOG_MONGODB_URL)
     });
 
 ```  
-* Ensure that index.js does harvest.listen, instead of app/api.js. This will allow us to have 2 node processes that use the same harvest & app code, but only 1 process (launched from index.js) that's listening to HTTP reqs.
+* Ensure that index.js does harvest.listen, instead of app/api.js. 
+
+This will allow us to have 2 node processes that use the same harvest & app code, but only 1 process (launched from index.js) that's listening to HTTP reqs.
 ```
 ```javascript
 var config = require('./config');
-var app = require('./app')(config);
+var app = require('./app/api')(config);
 
 app.then(function(harvestApp){
     harvestApp.listen(config.port);
@@ -137,10 +139,13 @@ https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event
 
 ## Troubleshooting
 - SYMPTOM: insert, delete and update clauses never get called. Event-reader tests for https://github.com/agco/harvest do not run successfully.
-- POSSIBLE CAUSE: You haven't enabled the oplog on your mongodb instance.
+
+POSSIBLE CAUSE: You haven't enabled the oplog on your mongodb instance.
 
 - SYMPTOM: insert, delete and update clauses never get called.  
-- POSSIBLE CAUSE: You haven't initiated the oplog eventsReader with a valid mongodb url and done  "new EventsReader().tail()";
+
+POSSIBLE CAUSE: You haven't initiated the oplog eventsReader with a valid mongodb url and done  "new EventsReader().tail()";
 
 - SYMPTOM: insert, delete and update clauses never get called. With DEBUG=event-reader env variable, you notice rapid, cycling oplog events.
-- POSSIBLE CAUSE: Multiple checkpoints can create a cycling issue that blocks access to the oplog. For now, you can solve this issue by deleting the older checkpoint.
+
+POSSIBLE CAUSE: Multiple checkpoints can create a cycling issue that blocks access to the oplog. For now, you can solve this issue by deleting the older checkpoint.

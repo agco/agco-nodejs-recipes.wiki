@@ -92,8 +92,6 @@ app.then(function(harvestApp){
 app.catch(function (err) {
     console.trace(err);
 });
-```
-
 
 ```  
 * Edit Procfile. Add events.js as a worker process

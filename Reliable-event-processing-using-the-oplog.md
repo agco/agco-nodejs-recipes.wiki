@@ -78,6 +78,23 @@ harvestApp.eventsReader(process.env.OPLOG_MONGODB_URL)
     });
 
 ```  
+* Ensure that index.js does harvest.listen, instead of app/api.js. This will allow us to have 2 node processes that use the same harvest & app code, but only 1 process (launched from index.js) that's listening to HTTP reqs.
+```
+```javascript
+var config = require('./config');
+var app = require('./app')(config);
+
+app.then(function(harvestApp){
+    harvestApp.listen(config.port);
+});
+
+app.catch(function (err) {
+    console.trace(err);
+});
+```
+
+
+```  
 * Edit Procfile. Add events.js as a worker process
 ```
 web: node index.js

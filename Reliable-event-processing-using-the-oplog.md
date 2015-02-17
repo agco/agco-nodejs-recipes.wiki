@@ -133,13 +133,14 @@ https://docs.compose.io/common-questions/getting-oplog-access.html
 ## The code
 https://github.com/agco-adm/agco-nodejs-recipes/tree/recipe-oplog-reliable-event-processing
 
+***
 
 ## Troubleshooting
 - **SYMPTOM**: insert, delete and update clauses never get called. Event-reader tests for https://github.com/agco/harvest do not run successfully.
--- **POSSIBLE CAUSE**: You haven't enabled the oplog on your mongodb instance.
+**POSSIBLE CAUSE**: You haven't enabled the oplog on your mongodb instance.
 
 - **SYMPTOM**: insert, delete and update clauses never get called.  
--- **POSSIBLE CAUSE**: You haven't initiated the oplog eventsReader with a valid mongodb url and done  "new EventsReader().tail()";
+**POSSIBLE CAUSE**: You haven't initiated the oplog eventsReader with a valid mongodb url and done  "new EventsReader().tail()";
 
 - **SYMPTOM**: insert, delete and update clauses never get called. With DEBUG=event-reader env variable, you notice rapid, cycling oplog events.
--- **POSSIBLE CAUSE**: Multiple checkpoints can create a cycling issue that blocks access to the oplog. For now, you can solve this issue by deleting the older checkpoint.
+**POSSIBLE CAUSE**: Multiple checkpoints can create a cycling issue that blocks access to the oplog. For now, you can solve this issue by deleting the older checkpoint.

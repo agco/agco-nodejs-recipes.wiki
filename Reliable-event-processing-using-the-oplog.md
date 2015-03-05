@@ -105,7 +105,7 @@ events: node events.js
 
 * Start Mongodb with --replSet
 ```
-docker run -d -p 27017:27017 --name mongodb dockerfile/mongodb --replSet test --smallfiles
+docker run -d -p 27017:27017 dockerfile/mongodb mongod --replSet "test" --smallfiles
 ```
 
 * Connnect to the shell

@@ -103,11 +103,17 @@ events: node events.js
 ## Run / Deploy it...
 ### Run on a local pc
 
+* Start Mongodb with --replSet
+```
+docker run -d -p 27017:27017 --name mongodb dockerfile/mongodb --replSet test --smallfiles
+```
+
 * Connnect to the shell
 ```
 mongo $(boot2docker ip)
 ```
 * Enable the oplog
+
 ```
 var config = {_id: "test", members: [{_id: 0, host: "127.0.0.1:27017"}]}
 rs.initiate(config)

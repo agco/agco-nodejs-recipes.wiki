@@ -93,6 +93,34 @@ To run this stack, you will need:
 
 ### How to do it: setting up fig
 
+Example fig file
+
+    cache:
+      image: ubuntu-debootstrap:14.04
+      volumes:
+        - /cache
+      command: echo
+    db:
+      image: dockerfile/mongodb
+      expose:
+        - "27017"
+      command: mongod --smallfiles
+    web:
+      image: agco/buildstep
+      volumes_from:
+          - cache
+      command: npm start
+      volumes:
+        - .:/localrepo/
+        - ./env:/env
+      environment:
+        USE_LOCAL_REPO: true
+        PORT: 9000
+      ports:
+        - "9000"
+      links:
+        - db
+
 ### How to do it: using fig
 
 Once a proper fig.yml file is available at the repo, all you have to do is run `fig up` and have fig doing all the heavy lifting for you. This command will cause fig to spawn all containers listed in the yml file (downloading their images if not available locally -- this can take a while), link them as per the instructions and have them running.
